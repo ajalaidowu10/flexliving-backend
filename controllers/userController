@@ -1,0 +1,48 @@
+const Validator = require('../requests/Validator');
+const mockLoginData = require('../login.json');
+
+const index = (req, res) => {
+	res.send({message:'Fetch Users Successfull', status:200, data:mockLoginData});	
+}
+const show = (req, res) => {
+	const id = req.params.id;
+	const data  = mockLoginData.filter(item => item.id === id);
+	if(data.length){
+		res.send({message:'Fetch User Successfull', status:200, data:data[0]});	
+	}else{
+		res.status(400).send({message:'Record not found', status:400, data:null});
+	}
+}
+const signin = (req, res) => {
+	let validator = Validator(req.body);
+	if(!validator.formIsValid){
+		return res.status(400)
+				  .send({message:'Incorrect Details', status:400, data:{errors: validator.errors}});
+	}
+	const {email, password} = req.body;
+	const data = mockLoginData.filter(
+		item => item.email === email && item.password === password
+	);
+	if(data.length){
+		res.send({message:'Signin Successfull', status:200, data:data[0]});	
+	}else{
+		res.status(400).send({message:'Wrong Email or Password', status:400, data:{errors: {email: 'Wrong Email or Password'}}});
+	}
+}
+const store = (req, res, db, bcrypt) => {
+	let validator = Validator(req.body);
+	if(!validator.formIsValid){
+		return res.status(400)
+				  .send({message:'Incorrect Details', status:400, data:{errors: validator.errors}});
+	}
+	const {username, email, password} = req.body;
+	//auto-generate new id 
+ 	const id = mockLoginData.length ? mockLoginData[mockLoginData.length - 1].id + 1 : 1;
+
+	const newUser = {id, username, email, password};
+	mockLoginData.push(newUser);
+	res.send({ message:'Signup Successfull', status:200, data:newUser });
+}
+
+
+module.exports = {index, show, signin, store}

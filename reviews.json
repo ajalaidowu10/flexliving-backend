@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "property_id": 101,
+    "property_name": "Central Apartment",
+    "rating": 5,
+    "type": "positive",
+    "channel": "Airbnb",
+    "date": "2025-07-20",
+    "comment": "Amazing stay, very clean!",
+    "approved": true
+  },
+  {
+    "id": 2,
+    "property_id": 102,
+    "property_name": "Beach House",
+    "rating": 3,
+    "type": "neutral",
+    "channel": "Booking",
+    "date": "2025-06-15",
+    "comment": "Good location but noisy street.",
+    "approved": false
+  },
+  {
+    "id": 3,
+    "property_id": 103,
+    "property_name": "Alwakra Metro",
+    "rating": 4,
+    "type": "neutral",
+    "channel": "HomeAway",
+    "date": "2025-06-16",
+    "comment": "Very nice place.",
+    "approved": true
+  },
+  {
+    "id": 4,
+    "property_id": 104,
+    "property_name": "Villagio Mall",
+    "rating": 5,
+    "type": "neutral",
+    "channel": "Booking",
+    "date": "2025-06-16",
+    "comment": "Love to be on the canoe",
+    "approved": true
+  }
+
+]

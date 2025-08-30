@@ -1,0 +1,34 @@
+const mockReviews = require('../reviews.json');
+
+// Normalize reviews
+function normalizeReviews(reviews) {
+  return reviews.map(r => ({
+    id: r.id,
+    propertyId: r.property_id,
+    propertyName: r.property_name,
+    rating: r.rating,
+    reviewType: r.type,
+    channel: r.channel,
+    date: new Date(r.date),
+    comment: r.comment,
+    approved: r.approved || false
+  }));
+}
+const handle = (req, res) => {
+  	const { propertyId, channel, minRating } = req.query;
+  	let data = normalizeReviews(mockReviews);
+
+	if (propertyId) {
+		data = data.filter(r => String(r.propertyId) === String(propertyId));
+	}
+	if (channel) {
+		data = data.filter(r => r.channel === channel);
+	}
+	if (minRating) {
+		data = data.filter(r => r.rating >= Number(minRating));
+	}
+	res.json({message:'Review list Successfull', status:200, data:data });
+	
+}
+
+module.exports = { handle }
